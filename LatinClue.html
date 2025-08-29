@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Crīmen in Villā Rōmānā</title>
+  <style>
+    body {
+      font-family: Georgia, serif;
+      line-height: 1.6;
+      margin: 2rem;
+    }
+    .latin-word {
+      cursor: help;
+      border-bottom: 1px dotted gray;
+    }
+  </style>
+</head>
+<body>
+  <h1>Crīmen in Villā Rōmānā</h1>
+  <div id="text"></div>
+
+  <script>
+    // Latin to English dictionary (expand as needed)
+    const dictionary = {
+      "Senātor": "Senator",
+      "Cornēlius": "Cornelius",
+      "magnā": "great, large",
+      "villā": "villa, house",
+      "urbem": "city",
+      "habitābat": "was living",
+      "multī": "many",
+      "hominēs": "people",
+      "servī": "slaves",
+      "ancillae": "maidservants",
+      "amīcī": "friends",
+      "gladiātor": "gladiator",
+      "nox": "night",
+      "tranquilla": "calm, quiet",
+      "clāmōr": "shout",
+      "corpus": "body",
+      "senātōris": "of the senator",
+      "inventum": "found",
+      "quis": "who?",
+      "necāvit": "killed",
+      "instrumentō": "instrument, weapon",
+      "locō": "place",
+      "familia": "family",
+      "interrogantur": "are questioned",
+      "servus": "slave",
+      "ātriō": "atrium",
+      "gladium": "sword",
+      "ancilla": "maidservant",
+      "triclīniō": "dining room",
+      "poculum": "cup",
+      "venēnum": "poison",
+      "hortō": "garden",
+      "hasta": "spear",
+      "mātrōna": "matron, wife",
+      "cubiculō": "bedroom",
+      "fībula": "brooch",
+      "aureā": "golden",
+      "amīcus": "friend",
+      "culīnā": "kitchen",
+      "candelabrum": "candelabrum",
+      "senātor": "senator",
+      "peristȳlium": "colonnaded courtyard",
+      "tabulam": "tablet",
+      "scrīpsit": "wrote",
+      "investīgātor": "investigator",
+      "sanguis": "blood",
+      "vacuum": "empty",
+      "fracta": "broken",
+      "verba": "words",
+      "terrā": "ground",
+      "sanguine": "blood",
+      "tīncta": "stained",
+      "fulsit": "shone",
+      "intacta": "untouched",
+      "adhūc": "still",
+      "arsit": "burned",
+      "quaeritur": "is asked",
+      "vulnera": "wounds",
+      "facere": "to make, do",
+      "portābat": "was carrying",
+      "tenēbat": "was holding",
+      "lūcem": "light",
+      "dabat": "was giving",
+      "patefiunt": "are revealed",
+      "gerebat": "was wearing",
+      "nihil": "nothing",
+      "continēbat": "contained",
+      "erat": "was",
+      "ibi": "there"
+    };
+
+    // The Latin text (all parts)
+    const latinText = `
+Senātor Cornēlius in magnā villā prope urbem habitābat. Multī hominēs in villā erant: servī, ancillae, amīcī, etiam gladiātor. Nox erat tranquilla… sed inde clāmōr magnus.
+Postrīdiē corpus senātōris inventum est. Sed quis eum necāvit? Quō instrumentō? In quō locō?
+
+Part I – Suspectī
+Prīmō, familia et amīcī interrogantur.
+Servus, quī saepe in ātriō manēbat, gladium habuit. Sed cūr gladium nocte portābat?
+Ancilla, quae in triclīniō labōrābat, poculum ferēbat. Quid erat in poculō? Vīnum an venēnum?
+Gladiātor, quī saepe superbē ambulābat, in hortō cum hastā visus est. Num hastā senātōrem necāvit?
+Mātrōna, quae ornamenta amābat, in cubiculō sedēbat cum fībulā aureā. Sed fibula—num erat arma?
+Amīcus, quī saepe ad cenam venībat, in culīnā erat. Ille candelabrum tenēbat, quod lūcem dabat.
+Senātor alius, quī invidus erat, peristȳlium intrāvit et tabulam cerātam scrīpsit. Quid scrīpsit?
+
+Part II – Locī
+Investīgātor quaerit: Ubi corpus inventum est?
+In ātriō sanguis parvus repertus est.
+In triclīniō poculum vacuum iacēbat.
+In peristȳliō tabula fracta erat, quae verba nōn iam monstrābat.
+In hortō hasta in terrā iacēbat, sed nōn erat sanguine tīncta.
+In cubiculō fībula aurea fulsit, quae intacta erat.
+In culīnā candelabrum adhūc arsit.
+
+Part III – Interrogātiōnēs
+Iam quaeritur:
+Quis gladium habuit quī vulnera facere poterat?
+Quid erat in poculō quod ancilla portābat?
+In quō locō erat amīcus quī candelabrum tenēbat?
+Ubi erat senātor alius quī verba in tabulā scrīpsit?
+
+Part IV – Clārificātiō
+Paulatim rēs patefiunt:
+Gladiātor hastam habuit, quae tamen sanguine nōn tīncta erat.
+Mātrōna fībulam gerebat, quae nihil vulnerāre poterat.
+In culīnā candelabrum erat, quod solum lūcem dedit.
+Sed in triclīniō poculum inventum est, quod venēnum continēbat.
+Ancilla erat ibi, quae poculum tenēbat.
+
+Roman Clue Mystery Chart- Cross out eliminated possibilities. Circle one answer in each.
+
+Suspects (Quis?)
+Marcus (senātor)
+Lūcia (ancilla)
+Gāius (amicus)
+Iūlia (uxor)
+Cornēlia (fīlia)
+Servus (nōminis incertī)
+
+Weapons (Quōmodo?)
+gladius (sword)
+poculum venēnī (cup of poison)
+candēlābrum (candelabrum)
+fibula aurea (golden brooch)
+tabula cerāta (wax tablet)
+
+Rooms (Ubi?)
+ātrium (atrium)
+culīna (kitchen)
+triclīnium (dining room)
+cubiculum (bedroom)
+hortus (garden)
+peristȳlium (colonnaded courtyard)`;
+
+    // Function to wrap words with tooltips
+    function addTooltips(text) {
+      return text.split(/(\W+)/).map(token => {
+        if (dictionary[token]) {
+          return `<span class="latin-word" title="${dictionary[token]}">${token}</span>`;
+        }
+        return token;
+      }).join("");
+    }
+
+    document.getElementById("text").innerHTML = addTooltips(latinText);
+  </script>
+</body>
+</html>
