@@ -8,10 +8,19 @@
       font-family: Georgia, serif;
       line-height: 1.6;
       margin: 2rem;
+      white-space: pre-wrap; /* preserve line breaks */
     }
-    .latin-word {
-      cursor: help;
+    a.latin-word {
+      text-decoration: none;
       border-bottom: 1px dotted gray;
+      color: black;
+      cursor: help;
+    }
+    a.latin-word:hover {
+      color: darkred;
+    }
+    h2 {
+      margin-top: 1.5em;
     }
   </style>
 </head>
@@ -65,37 +74,14 @@
       "senātor": "senator",
       "peristȳlium": "colonnaded courtyard",
       "tabulam": "tablet",
-      "scrīpsit": "wrote",
-      "investīgātor": "investigator",
-      "sanguis": "blood",
-      "vacuum": "empty",
-      "fracta": "broken",
-      "verba": "words",
-      "terrā": "ground",
-      "sanguine": "blood",
-      "tīncta": "stained",
-      "fulsit": "shone",
-      "intacta": "untouched",
-      "adhūc": "still",
-      "arsit": "burned",
-      "quaeritur": "is asked",
-      "vulnera": "wounds",
-      "facere": "to make, do",
-      "portābat": "was carrying",
-      "tenēbat": "was holding",
-      "lūcem": "light",
-      "dabat": "was giving",
-      "patefiunt": "are revealed",
-      "gerebat": "was wearing",
-      "nihil": "nothing",
-      "continēbat": "contained",
-      "erat": "was",
-      "ibi": "there"
+      "scrīpsit": "wrote"
+      // add more as needed
     };
 
-    // The Latin text (all parts)
+    // The Latin text (all parts combined, keeping line breaks)
     const latinText = `
 Senātor Cornēlius in magnā villā prope urbem habitābat. Multī hominēs in villā erant: servī, ancillae, amīcī, etiam gladiātor. Nox erat tranquilla… sed inde clāmōr magnus.
+
 Postrīdiē corpus senātōris inventum est. Sed quis eum necāvit? Quō instrumentō? In quō locō?
 
 Part I – Suspectī
@@ -154,13 +140,14 @@ culīna (kitchen)
 triclīnium (dining room)
 cubiculum (bedroom)
 hortus (garden)
-peristȳlium (colonnaded courtyard)`;
+peristȳlium (colonnaded courtyard)
+`;
 
-    // Function to wrap words with tooltips
+    // Function to wrap words with tooltip hyperlinks
     function addTooltips(text) {
-      return text.split(/(\W+)/).map(token => {
+      return text.split(/(\\W+)/).map(token => {
         if (dictionary[token]) {
-          return `<span class="latin-word" title="${dictionary[token]}">${token}</span>`;
+          return `<a href=\"#\" class=\"latin-word\" title=\"${dictionary[token]}\">${token}</a>`;
         }
         return token;
       }).join("");
