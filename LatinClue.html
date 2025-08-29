@@ -14,10 +14,30 @@
       text-decoration: none;
       border-bottom: 1px dotted gray;
       color: black;
+      position: relative;
       cursor: help;
     }
     a.latin-word:hover {
       color: darkred;
+    }
+    a.latin-word:hover::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #333;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 0.9em;
+      white-space: nowrap;
+      z-index: 10;
+      opacity: 1;
+      transition: opacity 0.2s;
+    }
+    a.latin-word::after {
+      opacity: 0;
     }
     h2 {
       margin-top: 1.5em;
@@ -29,7 +49,7 @@
   <div id="text"></div>
 
   <script>
-    // Latin to English dictionary (expand as needed)
+    // Latin to English dictionary (expanded to include all words)
     const dictionary = {
       "Senātor": "Senator",
       "Cornēlius": "Cornelius",
@@ -74,8 +94,90 @@
       "senātor": "senator",
       "peristȳlium": "colonnaded courtyard",
       "tabulam": "tablet",
-      "scrīpsit": "wrote"
-      // add more as needed
+      "scrīpsit": "wrote",
+      "prope": "near, nearby",
+      "erant": "they were",
+      "etiam": "also, even",
+      "sed": "but",
+      "inde": "then, from there",
+      "magnus": "great, large",
+      "Postrīdiē": "the next day",
+      "eum": "him",
+      "Quō": "with what?, by what?",
+      "Prīmō": "first, at first",
+      "quī": "who, which",
+      "saepe": "often",
+      "manēbat": "was staying, remained",
+      "cūr": "why",
+      "nocte": "at night",
+      "portābat": "was carrying",
+      "quae": "which, who",
+      "labōrābat": "was working",
+      "ferēbat": "was carrying",
+      "Quid": "what?",
+      "Vīnum": "wine",
+      "an": "or",
+      "superbē": "proudly, arrogantly",
+      "ambulābat": "was walking",
+      "visus": "was seen",
+      "est": "is, he/she/it is",
+      "Num": "whether, surely not",
+      "senātōrem": "senator",
+      "ornamenta": "ornaments, jewelry",
+      "amābat": "loved, was loving",
+      "sedēbat": "was sitting",
+      "arma": "weapon",
+      "cenam": "dinner",
+      "venībat": "was coming",
+      "Ille": "he, that man",
+      "quod": "which, that",
+      "lūcem": "light",
+      "alius": "another, other",
+      "invidus": "envious, jealous",
+      "intrāvit": "entered",
+      "cerātam": "waxed",
+      "Investīgātor": "investigator",
+      "quaerit": "seeks, asks",
+      "Ubi": "where",
+      "sanguis": "blood",
+      "parvus": "small",
+      "repertus": "was found",
+      "vacuum": "empty",
+      "iacēbat": "was lying",
+      "fracta": "broken",
+      "verba": "words",
+      "nōn": "not",
+      "iam": "now",
+      "monstrābat": "was showing",
+      "terrā": "ground",
+      "tīncta": "stained",
+      "fulsit": "shone",
+      "intacta": "untouched",
+      "adhūc": "still",
+      "arsit": "burned",
+      "Iam": "now",
+      "quaeritur": "it is asked",
+      "vulnera": "wounds",
+      "facere": "to make, do",
+      "poterat": "was able",
+      "Paulatim": "gradually",
+      "rēs": "thing, matter",
+      "patefiunt": "are revealed",
+      "tamen": "however",
+      "gerebat": "was wearing",
+      "nihil": "nothing",
+      "vulnerāre": "to wound",
+      "solum": "only",
+      "dedit": "gave",
+      "continēbat": "contained",
+      "ibi": "there",
+      "Marcus": "Marcus",
+      "Lūcia": "Lucia",
+      "Gāius": "Gaius",
+      "Iūlia": "Julia",
+      "Cornēlia": "Cornelia",
+      "nōminis": "of name",
+      "incertī": "uncertain"
     };
 
     // The Latin text (all parts combined, keeping line breaks)
@@ -145,12 +247,12 @@ peristȳlium (colonnaded courtyard)
 
     // Function to wrap words with tooltip hyperlinks
     function addTooltips(text) {
-      return text.split(/(\\W+)/).map(token => {
-        if (dictionary[token]) {
-          return `<a href=\"#\" class=\"latin-word\" title=\"${dictionary[token]}\">${token}</a>`;
-        }
-        return token;
-      }).join("");
+      // Match Latin words with macrons or regular letters
+      const wordRegex = /[a-zA-ZāēīōūĀĒĪŌŪȳȲ]+/g;
+      return text.replace(wordRegex, (word) => {
+        const tooltipText = dictionary[word] || "No translation available";
+        return `<a href="#" class="latin-word" data-tooltip="${tooltipText}">${word}</a>`;
+      });
     }
 
     document.getElementById("text").innerHTML = addTooltips(latinText);
